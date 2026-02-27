@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Surprise ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#ffe6f0;
+    text-align:center;
+    overflow:hidden;
+}
+
+#card{
+    margin-top:100px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yesBtn{
+    background:#28a745;
+    color:white;
+}
+
+#noBtn{
+    background:#dc3545;
+    color:white;
+    position:relative;
+}
+
+#message{
+    font-size:22px;
+    color:#d63384;
+    margin-top:20px;
+}
+
+#emoji{
+    font-size:60px;
+    display:none;
+    margin-top:10px;
+}
+
+/* Celebration */
+#celebration{
+    display:none;
+    margin-top:80px;
+    font-size:28px;
+    color:#ff1493;
+    animation: zoom 1s infinite alternate;
+}
+
+@keyframes zoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.2);}
+}
+
+/* Fireworks */
+.firework{
+    position:absolute;
+    font-size:30px;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    from{opacity:1; transform:translateY(0);}
+    to{opacity:0; transform:translateY(-200px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="card">
+    <h1>“Are you in love with me?” 💕</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 💕</button>
+    <div id="message"></div>
+    <div id="emoji">😎💕</div>
+</div>
+
+<div id="celebration">
+    🎉 See? I told you! Good choice 😎💕 I’m so proud of your decision!”
+Love you💋🫂 💃🕺 🎉
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const emoji = document.getElementById("emoji");
+const celebration = document.getElementById("celebration");
+
+let noClick = 0;
+
+noBtn.addEventListener("click", () => {
+    noClick++;
+
+    emoji.style.display="block";
+
+    if(noClick === 1){
+        message.innerText = "Just think about it again… you still have one last chance.💕🙂";
+    }
+    else if(noClick === 2){
+        message.innerText = "Fine! If you really don’t love me, press the ‘No’ option and prove me wrong… I dare you..😎💞";
+    }
+    else{
+        // Button bhaagne lage
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.position="absolute";
+        noBtn.style.left=x+"px";
+        noBtn.style.top=y+"px";
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+
+    document.getElementById("card").style.display="none";
+    celebration.style.display="block";
+
+    // Fireworks effect
+    for(let i=0;i<25;i++){
+        let fire = document.createElement("div");
+        fire.className="firework";
+        fire.innerText="Love you💋🫂";
+        fire.style.left=Math.random()*window.innerWidth+"px";
+        fire.style.top=Math.random()*window.innerHeight+"px";
+        document.body.appendChild(fire);
+
+        setTimeout(()=>{fire.remove();},1000);
+    }
+});
+
+</script>
+
+</body>
+</html>
